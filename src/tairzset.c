@@ -471,7 +471,8 @@ static int exZsetAdd(TairZsetObj *obj, scoretype *score, RedisModuleString *ele,
     } else if (!xx) {
         ele = RedisModule_CreateStringFromString(NULL, ele);
         znode = m_zslInsert(obj->zsl, score, ele);
-        assert(m_dictAdd(obj->dict, ele, znode->score) == DICT_OK);
+        int retval = m_dictAdd(obj->dict, ele, znode->score);
+        assert(retval == DICT_OK);
         *flags |= ZADD_ADDED;
         if (newscore)
             *newscore = score;
