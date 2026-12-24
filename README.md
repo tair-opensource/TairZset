@@ -87,9 +87,17 @@ then the tairzset_module.so library file will be generated in the lib directory
 ./redis-server --loadmodule /path/to/tairzset_module.so
 ```
 ## Test
-1. Modify the path in the tairzset.tcl file in the `tests` directory to `set testmodule [file your_path/tairzset_module.so]`
-2. Put tairzset.tcl or link it in redis/tests.
-3. run ./runtest --single tairzset
+`tests/run.sh` builds the module and runs the TCL suites in `tests/` inside a Redis source tree's test framework. CI runs every job through it, so a local run executes the same steps as CI. The Redis tree is cloned and built once under `.deps/` and reused.
+
+```
+tests/run.sh                               # every suite against Redis 7.2
+tests/run.sh --server-ref 6.0              # another Redis branch or tag
+tests/run.sh --suite tairzset -- --baseport 25000   # one suite, extra runtest args
+```
+
+Requirements: a C toolchain, CMake 3.10+, git and Tcl 8.5+. `tests/tairzset-6.0.0.tcl` needs Redis 6.0 or later.
+
+To run a suite by hand instead: replace `your_path` in the suite with the directory of `tairzset_module.so`, copy it to `tests/unit/type/` in a Redis source tree and run `./runtest --single unit/type/<suite>`.
 
 ## Client
 
