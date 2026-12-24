@@ -1198,7 +1198,7 @@ void exZscanGernericCommand(RedisModuleCtx *ctx, RedisModuleString **argv, int a
             filter = 1; 
         }
 
-        /* Remove the element and its associted value if needed. */
+        /* Remove the element and its associated value if needed. */
         if (filter) {
             /* Remove both member and score */
             m_listDelNode(keys, node);
